@@ -23,3 +23,9 @@
 ## Codex critic 2026-12-06
 - Verdict: major redesign before inference (v0.1 confounds home population and target). v0.2 adopts model-selection framing, controlled Panel A (own trained models, one source), feasibility gates G1-G4. Check arXiv id: 2007.05786 is 'Generalization of Deep CNNs... Open-source Chest Radiographs', NOT Cohen et al. 2020 (arXiv 2002.02497 'On the limits of cross-domain generalization...').
 - Scoop leads to read in full: 2026 label-free model-selection paper (2608.25810) and medRxiv 2026.01.25.26344809.
+
+## 2026-12-06 scoop reads, venues, access
+- 2608.25810 (Larrea, Mansilla, Ferrante): label-free model selection for CXR under inter-hospital shift (AURCC/SUDO), compares to held-out source accuracy baseline. NOT a corruption-benchmark study; use as related work and as extra comparator selector. medRxiv 2026.01.25.26344809: view-type (AP/PA) robustness, rankings reverse NIH vs RSNA; adjacent, not a scoop.
+- Scientific Reports (nature.com/srep): IF 4.9 (2025), soundness-focused review, first decision aim within 45 days, APC GBP 2290 / USD 2850 on acceptance; full waiver only lowest-income countries; Nepal appears on Springer Nature 50% discount list (secondary source, not seen on 2026 primary page); discretionary waiver must be requested at submission.
+- MICCAI 2027: full paper deadline 2027-02-25 23:59 PST (abstract/reviewer sign-up 2027-02-11, platform opens 2027-01-04), Auckland 27 Sep-1 Oct 2027. MIDL 2027 full paper deadline 2026-12-11 (too soon).
+- Access: CheXpert via stanfordaimi.azurewebsites.net/datasets/8cbd9ed4-2eb9-4565-affc-111cf4f7ebe2 (login, user registers); PadChest via Google Form (email, name, objective, affiliation), full set 1.02 TB, sample 167 MB (Kaggle raddar/padchest-chest-xrays-sample); NIH and OpenI open (Kaggle mirrors); VinDr/MIMIC credentialed (skip).
