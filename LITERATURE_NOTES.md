@@ -19,3 +19,7 @@
 - Still no CXR study computing effective robustness or rank correlation between corruption robustness and external-site performance. Adjacent: Zech 2018 (PLOS Med, site signal), CheXphoto/CheXpedition (photo corruption vs institution shift look separate), arXiv 2007.05786 (internal > external), medRxiv 2026.01.25.26344809 (rankings reverse on external data, acquisition parameters), arXiv 2609.21763 (TB audit, 0.999 -> 0.629 external), DINOv3 study (label corruption reverses advantage).
 - Data: NIH ChestX-ray14 open; OpenI (7,470 images, open, NLM); RSNA pneumonia / SIIM via Kaggle rules; CheXpert (Stanford AIMI) and PadChest (BIMCV) need user registration; VinDr-CXR PhysioNet credentialed (avoid); MIMIC credentialed (avoid).
 - Models: torchxrayvision 1.5.7: densenet121-res224-{all,nih,pc,chex,rsna,mimic_nb,mimic_ch}, resnet50-res512-all, jfhealthcare, chexpert baseline (~10) + open VLMs (BiomedCLIP etc.) to reach >=15.
+
+## Codex critic 2026-12-06
+- Verdict: major redesign before inference (v0.1 confounds home population and target). v0.2 adopts model-selection framing, controlled Panel A (own trained models, one source), feasibility gates G1-G4. Check arXiv id: 2007.05786 is 'Generalization of Deep CNNs... Open-source Chest Radiographs', NOT Cohen et al. 2020 (arXiv 2002.02497 'On the limits of cross-domain generalization...').
+- Scoop leads to read in full: 2026 label-free model-selection paper (2608.25810) and medRxiv 2026.01.25.26344809.
