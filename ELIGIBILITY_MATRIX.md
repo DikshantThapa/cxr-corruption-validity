@@ -30,3 +30,6 @@ Status legend: OK = by documentation; TBD = must be verified from data before v0
 - G3 ancestry: RSNA excluded (NIH-derived). Check patient overlap NIH vs OpenI impossible (de-identified); documented as assumption, both public US sites independent by collection.
 - G4 >=2 independent external targets: OpenI + PadChest (+CheXpert). Passes if G2 counts pass.
 ## Known risk: NIH labels are noisy (text-mined) so source-ID AUROC is a noisy anchor; reported as limitation, mitigated by using the held-out NIH test split and cardiomegaly/effusion only.
+
+## G2 result, OpenI (2026-12-06, Kaggle run of code/openi_labels.py, Kaggle raddar/chest-xrays-indiana-university)
+3,689 frontal studies (one frontal image per uid; uid used as patient proxy: real patient identity not available, so patient-level counts are study-level). Cardiomegaly 319 pos / 3,370 neg; Effusion 138 pos / 3,551 neg. Gate (>=100 pos and >=100 neg) PASSES for both. Labels = MeSH tags; absence of tag = negative (limitation); 0 reports dropped for missing MeSH (check whether blank MeSH is encoded as the string 'normal'/'No Indexing'; to audit before freeze). Effusion has only 138 positives: AUROC SE about 0.02.
