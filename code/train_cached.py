@@ -16,9 +16,10 @@ M, S = torch.tensor([.485, .456, .406]).view(1, 3, 1, 1), torch.tensor([.229, .2
 def to_in(u8, dev): x = u8.to(dev, non_blocking=True).float().div(255).unsqueeze(1); return x
 def norm(x): return (x.repeat(1, 3, 1, 1) - M.to(x.device)) / S.to(x.device)
 def main():
-    ap = argparse.ArgumentParser(); [ap.add_argument(f"--{k}") for k in ("arch", "pretrain", "aug", "nih", "cache", "out")]; ap.add_argument("--seed", type=int, default=0); ap.add_argument("--epochs", type=int, default=8); ap.add_argument("--gpu", type=int, default=0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); [ap.add_argument(f"--{k}") for k in ("arch", "pretrain", "aug", "nih", "cache", "out")]; ap.add_argument("--seed", type=int, default=0); ap.add_argument("--epochs", type=int, default=3); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--gpu", type=int, default=0); a = ap.parse_args()
     dev = f"cuda:{a.gpu}"; torch.manual_seed(a.seed); np.random.seed(a.seed); gen = torch.Generator(device=dev); gen.manual_seed(a.seed)
     train, val, test = TR.load_split(a.nih); idx = {n: i for i, n in enumerate(pd.read_csv(f"{a.cache}/nih224_index.csv")["Image Index"])}
+    if a.limit: train, val = train[train["Image Index"].isin(idx)].head(a.limit), val[val["Image Index"].isin(idx)].head(a.limit // 5 + 50)
     X = np.load(f"{a.cache}/nih224.npy", mmap_mode="r"); take = lambda d: (torch.from_numpy(np.stack([X[idx[n]] for n in d["Image Index"]])), torch.tensor(d[TR.FIND].values.astype(np.float32)))
     (Xtr, Ytr), (Xva, Yva) = take(train), take(val)
     m = timm.create_model(TR.ARCH[a.arch], pretrained=(a.pretrain == "imagenet"), num_classes=len(TR.FIND)).to(dev)
