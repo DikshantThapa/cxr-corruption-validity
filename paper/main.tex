@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{booktabs,graphicx,amsmath,hyperref}
+\title{Do Synthetic Corruption Benchmarks Help Select Chest X-ray Classifiers for an Unseen Hospital? A Pre-registered Study}
+\author{Dikshant Bikram Thapa\\ Department of Computer Science and Engineering, Kathmandu University}
+\date{DRAFT: no results yet. Every \textbf{[RESULT]} marker must be filled from the frozen analysis; no number may be written by hand.}
+\begin{document}\maketitle
+\begin{abstract}
+\textbf{[RESULT]} Abstract is written only after the confirmatory analysis exists. Planned content: question, design (48 classifiers trained on NIH ChestX-ray14 only, external cohorts OpenI and PadChest), primary statistic (partial Spearman correlation of corruption response with external AUROC, adjusting for clean source AUROC), verdict wording fixed in advance, headline result with interval, limits.
+\end{abstract}
+\section{Introduction}
+A hospital choosing between two chest X-ray classifiers usually has only the validation results from the data the models were trained on. Synthetic corruption benchmarks~\cite{hendrycks2019benchmarking} are cheap to run and are often offered as a proxy for behaviour under real distribution shift, yet in natural-image classification the link between synthetic and natural shift is itself contested~\cite{taori2020measuring,miller2021accuracy}. In chest radiography, performance is known to vary across hospitals~\cite{zech2018variable,cohen2020limits} and models can rely on site-specific shortcuts~\cite{degrave2021shortcuts}. We ask a narrow, decision-oriented question: \emph{does a classifier's response to a frozen set of synthetic corruptions carry information about its AUROC at an independent external hospital, beyond what its clean source AUROC already tells?}
+\paragraph{Contributions.} (1) A protocol published with dated commits before any model was trained or external cohort scored. (2) A controlled panel of 48 classifiers sharing one training population. (3) A validity table by corruption family and external cohort. (4) Open code and split manifests. \textbf{[RESULT]} Headline finding to be added.
+\section{Related Work}
+\textbf{Robustness benchmarks and effective robustness.} \cite{hendrycks2019benchmarking,taori2020measuring,miller2021accuracy}. \textbf{Cross-hospital generalisation in chest X-ray.} \cite{zech2018variable,cohen2020limits}. \textbf{Model selection under shift.} Label-free selection among foundation models via pseudo-label discrepancy~\cite{larrea2026labelfree} addresses a related question using target images without labels; it does not study corruption benchmarks. \textbf{TODO} read and cite the AP/PA robustness preprint and corruption suites for medical imaging (MedMNIST-C etc.) after verifying records.
+\section{Protocol and Methods}
+\textbf{[WRITE FROM PROTOCOL v0.5 + amendments]} Data: NIH~\cite{wang2017chestxray8} (patient-disjoint split, frozen), OpenI~\cite{demner2016openi}, PadChest~\cite{bustos2020padchest}, CheXpert~\cite{irvin2019chexpert} if access granted. Panel: 4 architectures $\times$ 2 pretraining $\times$ 2 augmentation $\times$ 3 seeds. Corruptions: 10 families $\times$ 3 severities at native resolution, hashed code. Statistic and verdict rule as in protocol v0.4. Deviations from the protocol are listed in a table (v0.1$\to$v0.5 changes and why).
+\section{Results}\textbf{[RESULT]} Gates (label counts), model panel summary, primary statistic per target with intervals, secondary selectors (clean vs blended ordering accuracy, regret), per-family validity table, sensitivity (leave-one-architecture-out, uncertain-label policy).
+\section{Discussion and Limits}
+Planned limits: 48 checkpoints from one training population; two or three external cohorts; report-derived labels; one source dataset; association not causation; verdict wording ``no evidence'' never ``no effect''; protocol revised four times before freezing (shown in the deviation table).
+\section*{Declarations}
+Author: sole. AI assistance: Anthropic Claude (code, drafting under author direction) and OpenAI Codex (protocol review); the author is responsible for all content. No competing interests; no funding. Data: public datasets under their own licences; code and manifests in the public repository.
+\bibliographystyle{plain}\bibliography{refs}
+\end{document}

@@ -33,3 +33,6 @@
 ## 2026-12-06 Kaggle facts (read from user's logged-in Kaggle)
 - NIH Chest X-rays at kaggle.com/datasets/nih-chest-xrays/data: Version 3, 45.08 GB, CC0; contents images_001..images_012, Data_Entry_2017.csv, BBox_List_2017.csv, train_val_list.txt, test_list.txt (matches train.py assumptions; images_*/images/*.png path still to be confirmed in a notebook run).
 - User Kaggle GPU quota: 09:12 of 30 hrs used (about 20.8 h left this week, resets weekly). 48-model training estimated 15-30 GPU-h (unmeasured) => fits in ~1-2 weeks.
+
+## Correction 2026-12-06
+2608.25810 is "Label-Free Foundational Model Selection for Medical Image Classification under Distribution Shift via Pseudo Label Discrepancy" (Larrea, Mansilla, Ferrante, 26 Aug 2026): general medical image classification foundation models, not CXR-specific. Earlier notes calling it a CXR paper were wrong. Not a scoop (no corruption benchmark), a related-work item.
