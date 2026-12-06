@@ -5,3 +5,6 @@ Options for v0.4 (decide with Codex before any GPU): (a) more checkpoints (e.g. 
 
 ## Stage 1b (sim_power2.py)
 Continuous partial Spearman, toy model, 200 studies per cell. Moderate effect (rho=1): P(lower>0.2) 0.43 at N=16, 0.82 at N=32, 0.95 at N=48, 1.00 at N=64. Null: P(lower>0) <= 0.02 at all N. P(upper<0.2 | null) 0.04/0.14/0.27/0.35 for N=16/32/48/64. Adopted in PROTOCOL_v0.4.md with N=48.
+
+## GPU timing (2026-12-06, Kaggle T4, train_cached.py, densenet121 ImageNet standard aug, run alone)
+1 epoch (train 90% of NIH train_val = ~63k imgs + val) = 398 s, val macro AUROC 0.8934. 8 epochs = 53 min/model; 48 models = 42 GPU-h single-GPU (21 h wall on 2 T4s) vs ~19 h quota left: does NOT fit as in v0.4. Needs v0.5 change: 4-5 epochs and/or fewer cells; other architectures' speed unmeasured.
