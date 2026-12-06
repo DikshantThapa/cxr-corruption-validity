@@ -8,5 +8,6 @@ for g in range(ng):
     cmds = [f"python {here}/train_cached.py --arch {arch} --pretrain {p} --aug {a} --seed {s} --nih {nih} --cache {cache} --out {out}/ckpt --epochs {ep} --limit {lim} --gpu {g}" for i, (p, a, s) in enumerate(cells) if i % ng == g]
     procs.append(subprocess.Popen(" && ".join(cmds), shell=True))
 rc = [p.wait() for p in procs]; print("train rc", rc, "train seconds", round(time.time() - t0), flush=True); assert all(r == 0 for r in rc)
+if corr == "-": print("train-only done", round(time.time() - t0)); sys.exit(0)   # score later with score_cached.py (needs corrupted arrays)
 subprocess.run(f"python {here}/score_cached.py --ckpt {out}/ckpt --corr {corr} --ext openi={onpy}:{ocsv} --out {out}/scores_{arch}.npz --limit {lim}", shell=True, check=True)
 json.dump(dict(arch=arch, epochs=ep, seconds=time.time() - t0), open(f"{out}/job_{arch}.json", "w")); print("job done", round(time.time() - t0))
