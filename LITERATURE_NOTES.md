@@ -29,3 +29,7 @@
 - Scientific Reports (nature.com/srep): IF 4.9 (2025), soundness-focused review, first decision aim within 45 days, APC GBP 2290 / USD 2850 on acceptance; full waiver only lowest-income countries; Nepal appears on Springer Nature 50% discount list (secondary source, not seen on 2026 primary page); discretionary waiver must be requested at submission.
 - MICCAI 2027: full paper deadline 2027-02-25 23:59 PST (abstract/reviewer sign-up 2027-02-11, platform opens 2027-01-04), Auckland 27 Sep-1 Oct 2027. MIDL 2027 full paper deadline 2026-12-11 (too soon).
 - Access: CheXpert via stanfordaimi.azurewebsites.net/datasets/8cbd9ed4-2eb9-4565-affc-111cf4f7ebe2 (login, user registers); PadChest via Google Form (email, name, objective, affiliation), full set 1.02 TB, sample 167 MB (Kaggle raddar/padchest-chest-xrays-sample); NIH and OpenI open (Kaggle mirrors); VinDr/MIMIC credentialed (skip).
+
+## 2026-12-06 Kaggle facts (read from user's logged-in Kaggle)
+- NIH Chest X-rays at kaggle.com/datasets/nih-chest-xrays/data: Version 3, 45.08 GB, CC0; contents images_001..images_012, Data_Entry_2017.csv, BBox_List_2017.csv, train_val_list.txt, test_list.txt (matches train.py assumptions; images_*/images/*.png path still to be confirmed in a notebook run).
+- User Kaggle GPU quota: 09:12 of 30 hrs used (about 20.8 h left this week, resets weekly). 48-model training estimated 15-30 GPU-h (unmeasured) => fits in ~1-2 weeks.
