@@ -1,0 +1,32 @@
+# P9 eligibility matrix (draft 2026-12-06; counts NOT yet computed, no data downloaded)
+Status legend: OK = by documentation; TBD = must be verified from data before v0.3 is frozen.
+
+## Datasets
+| Dataset | Site | Access | Label source | Candidate findings | Role |
+|---|---|---|---|---|---|
+| NIH ChestX-ray14 | NIH Clinical Center, US | open (Kaggle mirror) | report text-mining | Cardiomegaly, Effusion | SOURCE for Panel A (patient-disjoint train/val/test; official split is patient-level, verify) |
+| OpenI (Indiana) | Indiana Univ. hospitals, US | open (NLM) | report-derived (xrv mapping) | Cardiomegaly, Effusion | EXTERNAL target 1 (independent of NIH) |
+| PadChest | Hospital San Juan, Spain | Google Form (user submitted) | 27% manual, rest RNN-labelled | Cardiomegaly, Pleural effusion | EXTERNAL target 2 (slice via Kaggle) |
+| CheXpert | Stanford, US | Redivis / HF gated (user requests) | rule-based labeller, uncertain labels | Cardiomegaly, Pleural Effusion | EXTERNAL target 3 if granted; uncertain policy fixed in v0.3 |
+| RSNA Pneumonia | drawn from NIH images | Kaggle | radiologist boxes | Lung opacity | EXCLUDED as external target (NIH-derived) |
+| MIMIC-CXR, VinDr | credentialed | n/a | | | OUT of scope |
+
+## Models
+| Model | Training data | External targets valid |
+|---|---|---|
+| Panel A (own, 16+) | NIH train split only | OpenI, PadChest, CheXpert |
+| xrv densenet121-res224-nih | NIH | OpenI, PadChest, CheXpert |
+| xrv ...-pc | PadChest | NIH, OpenI, CheXpert |
+| xrv ...-chex | CheXpert | NIH, OpenI, PadChest |
+| xrv ...-mimic_nb / mimic_ch | MIMIC-CXR | NIH, OpenI, PadChest, CheXpert |
+| xrv ...-rsna | RSNA (NIH images) | OpenI, PadChest, CheXpert (NOT NIH) |
+| xrv ...-all, resnet50-res512-all | merged incl. OpenI, NIH, PadChest, CheXpert (TBD exact list) | none cleanly; analysed separately as 'mixed', never in confirmatory comparison |
+| jfhealthcare, Stanford chexpert baseline | CheXpert | NIH, OpenI, PadChest |
+| zero-shot VLMs (e.g. BiomedCLIP) | unknown exposure | descriptive only |
+
+## Gates (pass/fail to be recorded in v0.3 with counts)
+- G1 matrix above: DONE as draft; mixed-source and VLM rows resolved by exclusion from confirmatory panel.
+- G2 endpoint crosswalk: TBD. Per dataset and finding record positives/negatives, view restriction (frontal only), uncertain/missing policy. Needs data; gate fails if any target has <100 positives for the finding.
+- G3 ancestry: RSNA excluded (NIH-derived). Check patient overlap NIH vs OpenI impossible (de-identified); documented as assumption, both public US sites independent by collection.
+- G4 >=2 independent external targets: OpenI + PadChest (+CheXpert). Passes if G2 counts pass.
+## Known risk: NIH labels are noisy (text-mined) so source-ID AUROC is a noisy anchor; reported as limitation, mitigated by using the held-out NIH test split and cardiomegaly/effusion only.
