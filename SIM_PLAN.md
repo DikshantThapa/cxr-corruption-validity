@@ -8,3 +8,6 @@ Continuous partial Spearman, toy model, 200 studies per cell. Moderate effect (r
 
 ## GPU timing (2026-12-06, Kaggle T4, train_cached.py, densenet121 ImageNet standard aug, run alone)
 1 epoch (train 90% of NIH train_val = ~63k imgs + val) = 398 s, val macro AUROC 0.8934. 8 epochs = 53 min/model; 48 models = 42 GPU-h single-GPU (21 h wall on 2 T4s) vs ~19 h quota left: does NOT fit as in v0.4. Needs v0.5 change: 4-5 epochs and/or fewer cells; other architectures' speed unmeasured.
+
+## Stage 2 partial (sim_stage2.py, 30 studies/scenario, B=80, real expected cohort sizes, toy binormal model)
+rho=0 (null): P(adds info)=0.00, P(no evidence)=0.93, P(any lower>0)=0.07. rho=1 (moderate): mean rho_p +0.90, P(adds info)=1.00. Strong scenario unfinished. Only 30 studies and B=80: rough; confirms rule is not anti-conservative in the toy model. Toy effect sizes are large (rho_p 0.9), so power is optimistic.
