@@ -33,3 +33,8 @@ Status legend: OK = by documentation; TBD = must be verified from data before v0
 
 ## G2 result, OpenI (2026-12-06, Kaggle run of code/openi_labels.py, Kaggle raddar/chest-xrays-indiana-university)
 3,689 frontal studies (one frontal image per uid; uid used as patient proxy: real patient identity not available, so patient-level counts are study-level). Cardiomegaly 319 pos / 3,370 neg; Effusion 138 pos / 3,551 neg. Gate (>=100 pos and >=100 neg) PASSES for both. Labels = MeSH tags; absence of tag = negative (limitation); 0 reports dropped for missing MeSH (check whether blank MeSH is encoded as the string 'normal'/'No Indexing'; to audit before freeze). Effusion has only 138 positives: AUROC SE about 0.02.
+
+## Candidate external cohorts found 2026-12-07 (NOT in protocol; need v0.6 amendment + label map BEFORE any scoring)
+- VinBigData/VinDr-CXR (Hanoi hospitals): Kaggle copy raddar/vinbigdata-competition-jpg-data-3x-downsampled (4 GB, train_downsampled.csv, 15000 train images, 3 radiologists R1-R17 per image, class Cardiomegaly=3, Pleural effusion=10). Kaggle dataset license: Unknown; original VinDr-CXR on PhysioNet is credentialed-access. USER must check terms before use. Label rule (e.g. >=2 of 3 radiologists) must be frozen first.
+- PadChest: access only via Google Form / bimcv@gva.es; Kaggle sample (raddar/padchest-chest-xrays-sample) ~25 rows = unusable.
+- raddar = Darius Barusauskas (Kaggle GM, Lithuania), NOT a PadChest author; he only mirrored the sample.

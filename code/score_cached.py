@@ -16,7 +16,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--ckpt"); ap.add_argument("--corr"); ap.add_argument("--ext", action="append", default=[]); ap.add_argument("--out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--gpu", type=int, default=0); a = ap.parse_args()
     dev = f"cuda:{a.gpu}" if torch.cuda.is_available() else "cpu"; models = {}
     for j in sorted(glob.glob(f"{a.ckpt}/*.json")):
-        meta = json.load(open(j)); m = timm.create_model(TR.ARCH[meta["args"]["arch"]], pretrained=False, num_classes=len(TR.FIND)); m.load_state_dict(torch.load(j.replace(".json", ".pt"), map_location="cpu")); models[meta["name"]] = m.to(dev).eval()
+        meta = json.load(open(j))
+        if "args" not in meta: continue  # skip dataset-metadata.json and other non-model files
+        m = timm.create_model(TR.ARCH[meta["args"]["arch"]], pretrained=False, num_classes=len(TR.FIND)); m.load_state_dict(torch.load(j.replace(".json", ".pt"), map_location="cpu")); models[meta["name"]] = m.to(dev).eval()
     print(len(models), "models", flush=True); res = {"models": np.array(sorted(models)), "suite_hash": C.suite_hash()}
     sub = pd.read_csv(f"{a.corr}/test_sub.csv"); lim = a.limit; n = lim or len(sub); res["nih_y"] = sub[TR.FIND].values[:n]; res["nih_pid"] = sub["pid"].values[:n]
     conds = ["clean"] + [f"{f}_{s}" for f in C.FAMILIES for s in C.SEV]

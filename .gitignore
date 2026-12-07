@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 paper/*.aux
 paper/*.log
+paper/authors_private.tex
